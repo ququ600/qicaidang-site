@@ -198,7 +198,10 @@ footer{margin-top:26px;padding:18px 0 30px;font-size:12px;line-height:1.7}
 .pcard .nm{font-size:12.5px}
 }
 
-.pcard{position:relative}
+.pcard{position:relative;content-visibility:auto;contain-intrinsic-size:280px}
+.cmp-share{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;
+font:13px inherit;color:var(--ink);cursor:pointer;margin-top:10px}
+.cmp-share:hover{border-color:var(--accent);color:var(--accent)}
 .cmpbtn{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.94);border:1px solid var(--line);
 border-radius:999px;padding:2px 8px;font-size:11.5px;color:var(--muted);cursor:pointer;line-height:1.6}
 .cmpbtn:hover{border-color:var(--accent);color:var(--accent)}

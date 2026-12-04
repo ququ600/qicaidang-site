@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>器材对比 - 器材党</title><meta name="description" content="勾选最多 4 台机身，按规格字段并排对比发布日期、卡口、传感器、快门、电池、重量等参数。"><link rel="canonical" href="https://ququ600.github.io/qicaidang-site/qicaidang/compare.html"><meta property="og:type" content="website"><meta property="og:site_name" content="器材党"><meta property="og:title" content="器材对比 - 器材党"><meta property="og:url" content="https://ququ600.github.io/qicaidang-site/qicaidang/compare.html"><link rel="stylesheet" href="assets/style.css"></head><body><header class="top"><div class="wrap"><div class="logo">器材<span>党</span></div><nav><a href="index.html">全部器材</a><a href="ref/chronology.html">产品年表</a><a href="compare.html">对比</a><a href="ref/mounts.html">卡口</a><a href="about.html">关于</a></nav><div class="search"><input id="q" placeholder="搜索型号加入对比（按 / 聚焦）"></div></div></header><div class="wrap"><div class="page-head"><h1>器材对比</h1><p class="sub">最多同时对比 4 台机身。勾选后自动保存在本机浏览器，刷新或下次打开仍会保留；字段取自各自规格表，缺失显示「—」。</p></div><div class="cmp-panel"><input class="cmp-search" id="cq" placeholder="输入品牌或型号筛选，例如 Canon、EOS 5D、X-T4"><div class="cmp-chips" id="chips"></div><div class="cmp-list" id="clist"></div></div><div id="ctable"></div></div><footer><div class="wrap">规格来自色影无忌存档与公开资料整理 · <a href="about.html">关于本站</a> · <a href="privacy.html">隐私政策</a></div></footer><script src="assets/compare_data.js"></script><script>var KEYS=["发布日期", "镜头卡口", "影像传感器", "有效像素", "快门速度", "ISO感光度", "曝光模式", "取景器", "LCD尺寸", "连拍", "电池", "存储卡", "重量", "尺寸", "颜色", "厂家推荐价格"];</script><script>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>器材对比 - 器材党</title><meta name="description" content="勾选最多 4 台机身，按规格字段并排对比发布日期、卡口、传感器、快门、电池、重量等参数。"><link rel="canonical" href="https://ququ600.github.io/qicaidang-site/qicaidang/compare.html"><meta property="og:type" content="website"><meta property="og:site_name" content="器材党"><meta property="og:title" content="器材对比 - 器材党"><meta property="og:url" content="https://ququ600.github.io/qicaidang-site/qicaidang/compare.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "器材对比", "url": "https://ququ600.github.io/qicaidang-site/qicaidang/compare.html", "description": "最多 4 台机身按规格字段并排对比。"}</script><link rel="stylesheet" href="assets/style.css"></head><body><header class="top"><div class="wrap"><div class="logo">器材<span>党</span></div><nav><a href="index.html">全部器材</a><a href="ref/chronology.html">产品年表</a><a href="compare.html">对比</a><a href="ref/mounts.html">卡口</a><a href="about.html">关于</a></nav><div class="search"><input id="q" placeholder="搜索型号加入对比（按 / 聚焦）"></div></div></header><div class="wrap"><div class="page-head"><h1>器材对比</h1><p class="sub">最多同时对比 4 台机身。勾选后自动保存在本机浏览器，刷新或下次打开仍会保留；字段取自各自规格表，缺失显示「—」。</p></div><div class="cmp-panel"><input class="cmp-search" id="cq" placeholder="输入品牌或型号筛选，例如 Canon、EOS 5D、X-T4"><div class="cmp-chips" id="chips"></div><div class="cmp-list" id="clist"></div><button class="cmp-share" id="cpshare">复制对比链接</button></div><div id="ctable"></div></div><footer><div class="wrap">规格来自色影无忌存档与公开资料整理 · <a href="about.html">关于本站</a> · <a href="privacy.html">隐私政策</a></div></footer><script src="assets/compare_data.js"></script><script>var KEYS=["发布日期", "镜头卡口", "影像传感器", "有效像素", "快门速度", "ISO感光度", "曝光模式", "取景器", "LCD尺寸", "连拍", "电池", "存储卡", "重量", "尺寸", "颜色", "厂家推荐价格"];</script><script>
 var SEL=[];
 try{SEL=JSON.parse(localStorage.getItem('qicaidang_compare')||'[]')}catch(e){SEL=[]}
-function save(){try{localStorage.setItem('qicaidang_compare',JSON.stringify(SEL))}catch(e){}}
+(function(){try{var s=new URLSearchParams(location.search).get('ids')||'';
+s.split(',').forEach(function(id){if(id&&SEL.indexOf(id)<0&&SEL.length<4)SEL.push(id)})}catch(e){}})();
+function syncUrl(){try{var u=new URL(location.href);if(SEL.length)u.searchParams.set('ids',SEL.join(','));else u.searchParams.delete('ids');history.replaceState(null,'',u)}catch(e){}}
+function save(){try{localStorage.setItem('qicaidang_compare',JSON.stringify(SEL))}catch(e){}syncUrl()}
 function byId(id){for(var i=0;i<CMP.length;i++)if(CMP[i].i===id)return CMP[i];return null}
 function nz(s){s=(s||'').toLowerCase();s=s.replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});return s.replace(/[\s\-_·\/\\()\[\]（）【】,，.。:：]/g,'')}
 function drawList(){
@@ -54,5 +57,13 @@ document.addEventListener('keydown',function(e){
   var q=document.getElementById('cq');
   if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
 });
+var cp=document.getElementById('cpshare');
+if(cp)cp.addEventListener('click',function(){
+  var u=location.origin+location.pathname+(SEL.length?'?ids='+SEL.join(','):'');
+  var done=function(){cp.textContent='已复制';setTimeout(function(){cp.textContent='复制对比链接'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('复制链接',u)})}
+  else{prompt('复制链接',u)}
+});
+if(SEL.length)save();
 redraw();
 </script></body></html>
