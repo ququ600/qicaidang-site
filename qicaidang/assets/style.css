@@ -247,7 +247,15 @@ max-width:150px;color:var(--muted);font-weight:500}
 .mount-card b{font-size:15px;color:var(--ink);display:block}
 .mount-card span{font-size:12.5px;color:var(--muted)}
 .mount-sec{margin:22px 0 6px;font-size:16px}
+.mount-jump{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
+.mount-jump a{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+padding:3px 11px;background:#fff}
+.mount-jump a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.mount-brand{display:flex;align-items:baseline;gap:8px;margin:16px 0 6px;font-size:14px;
+font-weight:600;color:var(--ink)}
+.mount-brand span{font-size:12px;color:var(--muted);font-weight:400}
 .mlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mlist-name .mrow{grid-template-columns:minmax(0,1fr)}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 70px;gap:10px;align-items:center;padding:9px 14px;
 border-top:1px solid var(--line);font-size:13.5px}
 .mlist .mrow:first-child{border-top:none}
