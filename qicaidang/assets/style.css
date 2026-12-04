@@ -75,6 +75,9 @@ mark{background:#fff1a8;color:inherit;padding:0 1px;border-radius:2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
 .chip b{color:var(--ink);font-weight:500}
+a.chip{text-decoration:none}
+a.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+a.chip.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
 .quick .r{display:flex;gap:10px;font-size:13px;min-width:0}
 .quick .k{flex:0 0 88px;color:var(--muted)}
@@ -256,6 +259,9 @@ font-weight:600;color:var(--ink)}
 .mount-brand span{font-size:12px;color:var(--muted);font-weight:400}
 .mlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .mlist-name .mrow{grid-template-columns:minmax(0,1fr)}
+.mlist.focal .mrow{grid-template-columns:minmax(0,1fr) 100px 140px}
+.mlist.focal .mrow .m{color:var(--muted);font-size:12px;justify-self:end;max-width:140px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 70px;gap:10px;align-items:center;padding:9px 14px;
 border-top:1px solid var(--line);font-size:13.5px}
 .mlist .mrow:first-child{border-top:none}
@@ -267,4 +273,6 @@ border-top:1px solid var(--line);font-size:13.5px}
 .cmp-table th,.cmp-table td{min-width:130px;padding:7px 9px;font-size:12.5px}
 .mrow{grid-template-columns:minmax(0,1fr) 54px;padding:8px 10px}
 .mrow .b{display:none}
+.mlist.focal .mrow{grid-template-columns:minmax(0,1fr);padding:8px 10px}
+.mlist.focal .mrow .m{display:none}
 }
