@@ -197,3 +197,63 @@ footer{margin-top:26px;padding:18px 0 30px;font-size:12px;line-height:1.7}
 .pcard .ph{height:98px}
 .pcard .nm{font-size:12.5px}
 }
+
+.pcard{position:relative}
+.cmpbtn{position:absolute;right:8px;top:8px;z-index:2;background:rgba(255,255,255,.94);border:1px solid var(--line);
+border-radius:999px;padding:2px 8px;font-size:11.5px;color:var(--muted);cursor:pointer;line-height:1.6}
+.cmpbtn:hover{border-color:var(--accent);color:var(--accent)}
+.cmpbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cmpbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);
+box-shadow:0 8px 30px rgba(16,24,40,.18);border-radius:999px;padding:8px 16px;display:flex;align-items:center;
+gap:12px;z-index:40;font-size:13px;white-space:nowrap}
+.cmpbar[hidden]{display:none}
+.cmpbar a{font-weight:600}
+.cmpbar button{border:none;background:none;color:var(--muted);cursor:pointer;font:13px inherit;padding:0}
+.cmp-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.cmp-search{width:100%;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:9px;font:14px inherit}
+.cmp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;max-height:280px;
+overflow:auto;margin-top:10px}
+.cmp-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;font-size:13px;cursor:pointer}
+.cmp-item:hover{background:#f3f4f6}
+.cmp-item input{accent-color:var(--accent);margin:0}
+.cmp-item .b{color:var(--muted);font-size:12px}
+.cmp-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cmp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--accent);border-radius:999px;
+padding:4px 12px;font-size:13px}
+.cmp-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.cmp-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cmp-table{border-collapse:collapse;width:100%;font-size:13.5px}
+.cmp-table th,.cmp-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+padding:9px 12px;text-align:left;vertical-align:top;min-width:170px}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table th:last-child,.cmp-table td:last-child{border-right:none}
+.cmp-table th.k,.cmp-table td.k{position:sticky;left:0;background:#fafbfc;z-index:1;min-width:112px;
+max-width:150px;color:var(--muted);font-weight:500}
+.cmp-table thead th{background:#fff;position:sticky;top:0;z-index:2}
+.cmp-table thead th.k{z-index:3}
+.cmp-table .hd{font-weight:600;font-size:14px}
+.cmp-table .hd .b{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.cmp-empty{color:var(--muted);padding:40px 0;text-align:center;font-size:14px}
+.prac{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.prac .r{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.prac .k{font-size:12px;color:var(--muted)}
+.prac .v{font-size:13.5px;margin-top:2px;word-break:break-word}
+.mount-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.mount-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:block}
+.mount-card:hover{border-color:var(--accent);text-decoration:none}
+.mount-card b{font-size:15px;color:var(--ink);display:block}
+.mount-card span{font-size:12.5px;color:var(--muted)}
+.mount-sec{margin:22px 0 6px;font-size:16px}
+.mlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 70px;gap:10px;align-items:center;padding:9px 14px;
+border-top:1px solid var(--line);font-size:13.5px}
+.mlist .mrow:first-child{border-top:none}
+.mrow:hover{background:#f8fafb;text-decoration:none}
+.mrow .b{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .c{justify-self:end;background:var(--soft);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11.5px}
+@media(max-width:640px){
+.cmpbar{left:12px;right:12px;transform:none;justify-content:center;bottom:10px;font-size:12.5px}
+.cmp-table th,.cmp-table td{min-width:130px;padding:7px 9px;font-size:12.5px}
+.mrow{grid-template-columns:minmax(0,1fr) 54px;padding:8px 10px}
+.mrow .b{display:none}
+}
